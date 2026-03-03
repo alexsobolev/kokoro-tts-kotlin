@@ -42,17 +42,17 @@ The TTS pipeline requires model weights, voice embeddings, and pronunciation dic
 
 This downloads into the `data/` directory:
 
-| File                     | Size   | Description                        |
-|--------------------------|--------|------------------------------------|
-| `kokoro-v1.0.int8.onnx`  | 92.3 MB | Quantized ONNX TTS model             |
-| `voices-v1.0.bin`        | 28.2 MB | Voice style embeddings               |
-| `config.json`            | 2.3 KB  | Tokenizer vocabulary                 |
-| `us_gold.json`           | 3.0 MB  | US English gold pronunciation dict   |
-| `us_silver.json`         | 3.0 MB  | US English silver pronunciation dict |
-| `gb_gold.json`           | 2.8 MB  | GB English gold pronunciation dict   |
-| `gb_silver.json`         | 3.6 MB  | GB English silver pronunciation dict |
-| `en-pos-perceptron.bin`  | 3.9 MB  | OpenNLP POS tagger model             |
-| `lexicon_fixes.json`     | 0.1 KB  | Custom pronunciation overrides       |
+| File                     | Size    | Source | Description                          |
+|--------------------------|---------|--------|--------------------------------------|
+| `kokoro-v1.0.int8.onnx`  | 92.3 MB | [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0) | Quantized ONNX TTS model |
+| `voices-v1.0.bin`        | 28.2 MB | [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0) | Voice style embeddings |
+| `config.json`            | 2.3 KB  | [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) | Tokenizer vocabulary |
+| `us_gold.json`           | 3.0 MB  | [misaki](https://github.com/hexgrad/misaki) | US English gold pronunciation dict |
+| `us_silver.json`         | 3.0 MB  | [misaki](https://github.com/hexgrad/misaki) | US English silver pronunciation dict |
+| `gb_gold.json`           | 2.8 MB  | [misaki](https://github.com/hexgrad/misaki) | GB English gold pronunciation dict |
+| `gb_silver.json`         | 3.6 MB  | [misaki](https://github.com/hexgrad/misaki) | GB English silver pronunciation dict |
+| `en-pos-perceptron.bin`  | 3.9 MB  | [Apache OpenNLP](https://opennlp.sourceforge.net/models-1.5/) | OpenNLP POS tagger model |
+| `lexicon_fixes.json`     | 0.1 KB  | Local | Custom pronunciation overrides |
 
 ### Configure Environment
 
@@ -328,20 +328,6 @@ All settings support environment variable overrides using Ktor's `$ENV_VAR:defau
 | `AWS_REGION` | — | AWS region (required for `s3` mode) |
 | `S3_BUCKET` | — | S3 bucket (required for `s3` mode) |
 | `STORAGE_PREFIX` | `tts-audio` | S3 object key prefix |
-
-## Model Files
-
-Run `./scripts/download-data.sh` to fetch all required files into `data/`. The script skips existing files.
-
-| File | Source | Description |
-|------|--------|-------------|
-| `kokoro-v1.0.int8.onnx` | [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0) | Quantized Kokoro TTS model |
-| `voices-v1.0.bin` | [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0) | Voice embedding weights (NPZ) |
-| `config.json` | [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) | Tokenizer vocabulary |
-| `us_gold.json`, `us_silver.json` | [misaki](https://github.com/hexgrad/misaki) | US English pronunciation dictionaries |
-| `gb_gold.json`, `gb_silver.json` | [misaki](https://github.com/hexgrad/misaki) | GB English pronunciation dictionaries |
-| `lexicon_fixes.json` | Local | Pronunciation corrections for upstream misaki VBP bugs |
-| `en-pos-perceptron.bin` | [Apache OpenNLP](https://opennlp.sourceforge.net/models-1.5/) | English POS tagger model (3.9 MB, perceptron) |
 
 ## Building
 
