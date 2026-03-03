@@ -73,6 +73,14 @@ See [Configuration](#configuration) for all available settings.
 
 ## Quick Start
 
+Download model and lexicon files (required once; see [Download Model Files](#download-model-files)):
+
+```bash
+./scripts/download-data.sh
+```
+
+Then run the server:
+
 ```bash
 ./gradlew :app:run
 ```
