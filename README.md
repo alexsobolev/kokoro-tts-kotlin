@@ -42,14 +42,17 @@ The TTS pipeline requires model weights, voice embeddings, and pronunciation dic
 
 This downloads into the `data/` directory:
 
-| File | Size | Description |
-|------|------|-------------|
-| `kokoro-v1.0.int8.onnx` | ~370 MB | Quantized ONNX TTS model |
-| `voices-v1.0.bin` | ~25 MB | Voice style embeddings |
-| `config.json` | <1 KB | Tokenizer vocabulary |
-| `us_gold.json`, `us_silver.json` | ~2 MB | US English pronunciation dictionaries |
-| `gb_gold.json`, `gb_silver.json` | ~2 MB | GB English pronunciation dictionaries |
-| `en-pos-perceptron.bin` | ~4 MB | OpenNLP POS tagger model |
+| File                     | Size   | Description                        |
+|--------------------------|--------|------------------------------------|
+| `kokoro-v1.0.int8.onnx`  | 92.3 MB | Quantized ONNX TTS model             |
+| `voices-v1.0.bin`        | 28.2 MB | Voice style embeddings               |
+| `config.json`            | 2.3 KB  | Tokenizer vocabulary                 |
+| `us_gold.json`           | 3.0 MB  | US English gold pronunciation dict   |
+| `us_silver.json`         | 3.0 MB  | US English silver pronunciation dict |
+| `gb_gold.json`           | 2.8 MB  | GB English gold pronunciation dict   |
+| `gb_silver.json`         | 3.6 MB  | GB English silver pronunciation dict |
+| `en-pos-perceptron.bin`  | 3.9 MB  | OpenNLP POS tagger model             |
+| `lexicon_fixes.json`     | 0.1 KB  | Custom pronunciation overrides       |
 
 ### Configure Environment
 
@@ -204,11 +207,7 @@ Tool descriptions instruct LLMs to wrap foreign proper nouns in `(word)[IPA]` an
 
 Clean architecture across five Gradle modules:
 
-```
-app / lambda  -->  core  -->  domain
-         \          ^
-          -> infra -/
-```
+![Module structure](images/modules.jpg)
 
 - **domain** — Pure value types (`VoiceId`, `SpeechRate`, `AudioFormat`, `SynthesisException`), zero dependencies
 - **core** — Port interfaces (`PhonemeGenerator`, `InferenceEngine`, `AudioEncoder`, `VoiceRepository`, `AudioStorage`), DTOs, use cases, TTS service orchestration
